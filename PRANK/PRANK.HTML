@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question For You ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:Arial, sans-serif;
+    text-align:center;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+    position:relative;
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:15px;
+    transition:0.2s;
+}
+
+#yesBtn{
+    background:#ff4d6d;
+    color:white;
+}
+
+#noBtn{
+    background:#ccc;
+    position:absolute;
+}
+
+#angryIcon{
+    display:none;
+    margin-top:20px;
+    animation: shake 0.5s infinite;
+}
+
+/* Shake animation */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainBox">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button id="yesBtn">YES 😍</button>
+    <button id="noBtn">NO 😢</button>
+
+    <!-- Mug-ot PNG -->
+    <img id="angryIcon" src="sige.png" width="120">
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const box = document.getElementById("mainBox");
+const angryIcon = document.getElementById("angryIcon");
+
+let clickedYes = false;
+let noCount = 0; // Count sa NO attempts
+
+// NO button runaway + warning
+noBtn.addEventListener("mouseover", () => {
+
+    noCount++;
+
+    // Warning messages
+    if(noCount === 5){
+        alert("Ngano sige man kag NO 😤");
+    }
+    if(noCount === 10){
+        alert("Warning nani ha... pili na YES 😡");
+    }
+
+    // Runaway logic
+    const boxRect = box.getBoundingClientRect();
+    const maxX = boxRect.width - noBtn.offsetWidth;
+    const maxY = boxRect.height - noBtn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+});
+
+// YES click → text + picture
+yesBtn.addEventListener("click", () => {
+    clickedYes = true;
+
+    box.innerHTML = `
+        <h1>Yayyyy! ❤️</h1>
+        <p>Pang Libre ha HAHAHAHAHAHHA</p>
+        <img src="yes.jpg" width="200">
+    `;
+});
+
+// Timer (10 seconds before mug-ot PNG appears)
+setTimeout(() => {
+    if(!clickedYes){
+        angryIcon.style.display = "block";
+    }
+}, 10000); // 10 seconds
+</script>
+
+</body>
+</html>
